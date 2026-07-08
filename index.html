@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #laps {
+    list-style-position: inside; 
+    padding-left: 0;             
+}
+
+    </style>
+</head>
+<body style="background-color:white;">
+    
+    <div style="text-align:center;height:500px;width:500px;border-radius:20px;box-shadow:20px 20px 40px #1a252f, -20px -20px 40px #3e4f60;margin:0 auto;background-color:#1a252f;padding-top:20px;margin-top:80px;">
+        <h1 style="color:white;">⏱️StopWatch⏱️</h1>
+        <button onclick="start()">Start</button>
+        <button onclick="pause()">Pause</button>
+        <button onclick="reset()">Reset</button>
+        <button onclick="lap()">Lap</button>
+        <div id="display" style="color:white;padding-top:20px;">00:00:00</div>
+        <ul id="laps" style="color:white;"></ul>
+    </div>
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timerInterval;
+        function timeToString(time) {
+        let seconds = Math.floor(time / 1000);
+        let minutes = Math.floor(seconds / 60);
+        seconds = seconds % 60;
+        let milliseconds = Math.floor((time % 1000) / 10);
+        return (
+        minutes.toString().padStart(2, "0") + ":" +
+        seconds.toString().padStart(2, "0") + ":" +
+        milliseconds.toString().padStart(2, "0")
+        );
+        }
+        function start() {
+        startTime = Date.now() - elapsedTime;
+        timerInterval = setInterval(function () {
+        elapsedTime = Date.now() - startTime;
+        document.getElementById("display").innerHTML = timeToString(elapsedTime);
+        }, 10);
+        }
+        function pause() {
+        clearInterval(timerInterval);
+        }
+        function reset() {
+        clearInterval(timerInterval);
+        document.getElementById("display").innerHTML = "00:00:00";
+        elapsedTime = 0;
+        }
+        function lap() {
+        let lapTime = timeToString(elapsedTime);
+        let lapList = document.getElementById("laps");
+        let li = document.createElement("li");
+        li.innerText = lapTime;
+        lapList.appendChild(li);
+     }
+    </script>
+</body>
+</html>
